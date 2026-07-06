@@ -571,9 +571,9 @@ transform:scale(1.08);
 
 }
 .project-content{
-
-padding:25px;
-
+    padding:25px;
+    position:relative;
+    z-index:2;
 }
 .project-content h3{
 
@@ -625,36 +625,24 @@ background:#a855f7;
 
 }
 .project-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    padding:2px;
+    background:linear-gradient(45deg,#8b5cf6,#00d4ff,#8b5cf6);
+    border-radius:22px;
 
-content:"";
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
 
-position:absolute;
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
 
-inset:0;
+    opacity:0;
+    transition:.5s;
 
-padding:2px;
-
-background:linear-gradient(
-45deg,
-#8b5cf6,
-#00d4ff,
-#8b5cf6
-);
-
-border-radius:22px;
-
--webkit-mask:
-linear-gradient(#fff 0 0) content-box,
-linear-gradient(#fff 0 0);
-
--webkit-mask-composite:xor;
-
-mask-composite:exclude;
-
-opacity:0;
-
-transition:.5s;
-
+    pointer-events:none;
 }
 .project-card:hover::before{
 
